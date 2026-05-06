@@ -1,0 +1,28 @@
+# AI Day Planner — Python dependencies
+# Install with: pip install -r requirements.txt
+#
+# Additional system requirements:
+#   - Ollama must be installed and running locally (https://ollama.com)
+#   - Pull your chosen model first: ollama pull Qwen2.5:3b
+#   - Python 3.13+ recommended (3.14 lacks Tk support on Homebrew)
+#   - macOS only for STT/TTS (pyobjc packages below are macOS-exclusive)
+
+# ── LLM / Ollama ─────────────────────────────────────────────────────────────
+ollama
+
+# ── macOS STT (SFSpeechRecognizer) + TTS (AVFoundation / say) ────────────────
+# These are optional — the app runs without them, STT/TTS buttons are disabled
+pyobjc-core
+pyobjc-framework-Cocoa
+pyobjc-framework-Speech
+pyobjc-framework-AVFoundation
+
+# ── Date parsing (optional but recommended) ───────────────────────────────────
+# Used in tools.py as a fallback for natural-language dates ("next Friday")
+# The app works without it using ISO 8601 parsing only
+dateparser
+
+# ── Standard library (no install needed, listed for reference) ────────────────
+# tkinter      — install via: brew install python-tk@3.13
+# sqlite3      — bundled with Python
+# json, re, threading, subprocess, datetime, pathlib, contextlib
